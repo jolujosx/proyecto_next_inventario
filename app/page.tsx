@@ -64,11 +64,20 @@ export default function InventarioMaster() {
   const exportPDF = () => {
     const doc = new jsPDF();
     doc.text("REPORTE DE INVENTARIO", 14, 20);
-    autoTable(doc, {
-      startY: 25,
-      head: [["Categoría", "Producto", "Stock", "Precio"]],
-      body: productosFiltrados.map((p) => [p.categoria, p.nombre, p.stock, `$${p.precio.toFixed(2)}`]),
-    });
+    
+      
+     // ... dentro de tu función de generar PDF
+      autoTable(doc, {
+        startY: 25,
+        head: [['Categoría', 'Producto', 'Stock', 'Precio']], // Ajusta según tus cabeceras
+        body: productosFiltrados.map((p) => [
+         String(p.categoria ?? ""),
+         String(p.nombre ?? ""),
+         String(p.stock ?? 0),
+         String(p.precio ?? 0)
+        ]),
+      });
+
     doc.save("Inventario.pdf");
   };
 
